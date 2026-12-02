@@ -26,6 +26,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # List generated programmatically via
+          #     gh api "search/code?q=org:nextstrain+path:.github/workflows+schedule&per_page=100" --jq '.items[] | "          - { repo: \(.repository.name),\(" " * (21 - (.repository.name | length)))workflow: \(.name) }"' | LC_ALL=C sort -f
           - { repo: .github,              workflow: keep-workflows-enabled.yaml }
           - { repo: augur,                workflow: ci.yaml }
           - { repo: augur,                workflow: docs.yaml }
