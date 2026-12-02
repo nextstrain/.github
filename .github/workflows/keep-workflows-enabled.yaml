@@ -27,7 +27,7 @@ jobs:
       matrix:
         include:
           # List generated programmatically via
-          #     gh api "search/code?q=org:nextstrain+path:.github/workflows+schedule&per_page=100" --jq '.items[] | "          - { repo: \(.repository.name),\(" " * (21 - (.repository.name | length)))workflow: \(.name) }"' | LC_ALL=C sort -f
+          #     gh api graphql --paginate -f query='query($endCursor: String) { organization(login: "nextstrain") { repositories(first: 100, after: $endCursor, isArchived: false, isFork: false) { pageInfo { hasNextPage endCursor } nodes { name object(expression: "HEAD:.github/workflows") { ... on Tree { entries { name object { ... on Blob { text } } } } } } } } }' --jq '.data.organization.repositories.nodes[] | .name as $repo | .object.entries[]? | select(.object.text | test("(^|\n)  schedule:")) | "          - { repo: \($repo),\(" " * (21 - ($repo | length)))workflow: \(.name) }"' | LC_ALL=C sort -f
           - { repo: .github,              workflow: keep-workflows-enabled.yaml }
           - { repo: augur,                workflow: ci.yaml }
           - { repo: augur,                workflow: docs.yaml }
@@ -48,7 +48,6 @@ jobs:
           - { repo: lassa,                workflow: ingest-to-phylogenetic.yaml }
           - { repo: measles,              workflow: ingest-to-phylogenetic.yaml }
           - { repo: mpox,                 workflow: fetch-and-ingest.yaml }
-          - { repo: mpox,                 workflow: rebuild-clade-i.yaml }
           - { repo: mumps,                workflow: ingest.yaml }
           - { repo: ncov,                 workflow: docs.yaml }
           - { repo: ncov,                 workflow: rebuild-100k.yml }
