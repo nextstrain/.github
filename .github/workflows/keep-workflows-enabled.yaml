@@ -48,6 +48,7 @@ jobs:
           - { repo: lassa,                workflow: ci.yaml }
           - { repo: lassa,                workflow: ingest-to-phylogenetic.yaml }
           - { repo: measles,              workflow: ingest.yaml }
+          - { repo: mers,                 workflow: ingest.yaml }
           - { repo: mpox,                 workflow: fetch-and-ingest.yaml }
           - { repo: mumps,                workflow: ingest.yaml }
           - { repo: ncov,                 workflow: docs.yaml }
