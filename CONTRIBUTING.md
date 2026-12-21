@@ -6,6 +6,11 @@ We particularly encourage contributors from underrepresented backgrounds to enga
 
 ## Contributing code
 
+> [!NOTE]
+> AI tools make it easy to create PRs, but our projects still rely on manual review by a small team.
+> Because of this, we have restricted opening PRs to repo collaborators.
+> If you are interested in contributing, please add your idea to an existing issue or open a new issue.
+
 Nextstrain comprises [multiple interconnected software components](https://github.com/nextstrain/). Below is a list of Nextstrain’s primary components with links to their active issues.
 
 - [nextstrain.org](https://github.com/nextstrain/nextstrain.org/issues): static content and documentation for the nextstrain.org website
